@@ -4,7 +4,7 @@ declare global {
   }
 }
 
-const measurementId = "G-MZXXD5XTP8";
+const measurementId = "G-SNJ7K2D1ZZ"; 
 
 let initialized = false;
 

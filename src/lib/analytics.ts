@@ -1,40 +1,64 @@
 declare global {
   interface Window {
-    dataLayer?: unknown[];
+    dataLayer?: unknown[][];
   }
 }
 
-const measurementId = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY"] as
-  | string
-  | undefined;
+const measurementId = "G-MZXXD5XTP8";
 
 let initialized = false;
 
 export function gtag(...args: unknown[]) {
   if (typeof window === "undefined") return;
+
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(args);
 }
 
 export function initAnalytics() {
-  if (typeof window === "undefined" || initialized || !measurementId) return;
+  if (typeof window === "undefined" || initialized) return;
+
   initialized = true;
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-  document.head.appendChild(script);
+  window.dataLayer = window.dataLayer || [];
+
+  const scriptExists = document.querySelector(
+    `script[src*="googletagmanager.com/gtag/js?id=${measurementId}"]`
+  );
+
+  if (!scriptExists) {
+    const script = document.createElement("script");
+
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+
+    document.head.appendChild(script);
+  }
 
   gtag("js", new Date());
-  gtag("config", measurementId);
+
+  // Disable automatic page views.
+  // Page views will be tracked manually on route changes.
+  gtag("config", measurementId, {
+    send_page_view: false,
+  });
 }
 
 export function trackPageView(path: string) {
-  if (!measurementId) return;
-  gtag("event", "page_view", { page_path: path, page_location: window.location.href });
+  if (typeof window === "undefined") return;
+
+  gtag("event", "page_view", {
+    page_path: path,
+    page_location: window.location.href,
+    page_title: document.title,
+  });
 }
 
-export function trackEvent(name: string, params?: Record<string, unknown>) {
-  if (!measurementId) return;
+export function trackEvent(
+  name: string,
+  params?: Record<string, unknown>
+) {
+  if (typeof window === "undefined") return;
+
   gtag("event", name, params ?? {});
 }

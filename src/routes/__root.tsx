@@ -115,41 +115,9 @@ export const Route = createRootRouteWithContext<{
       },
       {
         rel: "stylesheet",
-        href: "PASTE_FULL_FONT_URL_HERE",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "HomeAndConstructionBusiness",
-          name: "Dimensions Designs Interior",
-          url: "https://www.iddimensions.com/",
-          image: "https://www.iddimensions.com/og-image.jpg",
-          telephone: "+919670001155",
-          email: "info@iddimensions.com",
-          description:
-            "Turnkey interior design and execution in Lucknow for homes, villas, modular kitchens, offices, retail and hospitality.",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress:
-              "Ground Floor, Shop No. 09, Skylark Plaza, Near Lulu Mall Road, Sushant Golf City",
-            addressLocality: "Lucknow",
-            addressRegion: "Uttar Pradesh",
-            postalCode: "226030",
-            addressCountry: "IN",
-          },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: 26.784701,
-            longitude: 80.9909038,
-          },
-          areaServed: "Lucknow",
-          sameAs: ["https://instagram.com/iddimensions"],
-        }),
-      },
     ],
   }),
 
@@ -195,4 +163,4 @@ function RootComponent() {
       <Toaster />
     </QueryClientProvider>
   );
-          }
+}

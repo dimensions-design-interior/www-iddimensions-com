@@ -96,11 +96,11 @@ export const Route = createRootRouteWithContext<{
         content: "vGdkkN-QS9Mi8enxF5_9HQdauQMzPXWGAPfsnYFM94k",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:site_name", content: "Dimensions Designs Interior" },
-        { property: "og:locale", content: "en_IN" },
-        { property: "og:image", content: "https://www.iddimensions.com/og-image.jpg" },
-        { name: "twitter:image", content: "https://www.iddimensions.com/og-image.jpg" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: "https://www.iddimensions.com/og-image.jpg" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://www.iddimensions.com/og-image.jpg" },
     ],
     links: [
       {
@@ -115,9 +115,41 @@ export const Route = createRootRouteWithContext<{
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Karla:wght@300;400;500;600;700&display=swap",
+        href: "PASTE_FULL_FONT_URL_HERE",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "HomeAndConstructionBusiness",
+          name: "Dimensions Designs Interior",
+          url: "https://www.iddimensions.com/",
+          image: "https://www.iddimensions.com/og-image.jpg",
+          telephone: "+919670001155",
+          email: "info@iddimensions.com",
+          description:
+            "Turnkey interior design and execution in Lucknow for homes, villas, modular kitchens, offices, retail and hospitality.",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress:
+              "Ground Floor, Shop No. 09, Skylark Plaza, Near Lulu Mall Road, Sushant Golf City",
+            addressLocality: "Lucknow",
+            addressRegion: "Uttar Pradesh",
+            postalCode: "226030",
+            addressCountry: "IN",
+          },
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: 26.784701,
+            longitude: 80.9909038,
+          },
+          areaServed: "Lucknow",
+          sameAs: ["https://instagram.com/iddimensions"],
+        }),
+      },
     ],
   }),
 
@@ -129,7 +161,7 @@ export const Route = createRootRouteWithContext<{
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <HeadContent />
       </head>
@@ -163,4 +195,4 @@ function RootComponent() {
       <Toaster />
     </QueryClientProvider>
   );
-}
+          }

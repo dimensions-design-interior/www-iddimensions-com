@@ -97,6 +97,10 @@ export const Route = createRootRouteWithContext<{
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:site_name", content: "Dimensions Designs Interior" },
+        { property: "og:locale", content: "en_IN" },
+        { property: "og:image", content: "https://www.iddimensions.com/og-image.jpg" },
+        { name: "twitter:image", content: "https://www.iddimensions.com/og-image.jpg" },
     ],
     links: [
       {

@@ -155,6 +155,25 @@ function RootComponent() {
     trackPageView(pathname);
   }, [pathname]);
 
+  // Metricool tracking
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://tracker.metricool.com/resources/be.js";
+
+    script.onload = () => {
+      (window as any).beTracker?.t({
+        hash: "97d852c9604b195c4cc35910863d1992",
+      });
+    };
+
+    document.head.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />

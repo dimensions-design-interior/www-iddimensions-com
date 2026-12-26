@@ -299,4 +299,21 @@ export const lucknowServiceNotes: Record<string, { heading: string; paragraphs: 
       { q: "Can work happen while our Lucknow office is operational?", a: "We discuss phasing and work hours before starting so execution can fit around your operations where possible." },
     ],
   },
+  "turnkey-projects": {
+    heading: "Planning A Turnkey Interior Project In Lucknow",
+    paragraphs: [
+      "A turnkey interior project brings design, material selection and supply, installation, finishing and supervised execution into one agreed scope. For homes, villas, offices and commercial premises, confirm the work packages, specifications, inclusions and exclusions before the estimate is approved.",
+      "A useful project brief includes your city, property type, approximate area, floor plan, priorities and timeline. The quote is prepared for the agreed scope and site requirements; civil, plumbing, electrical and appliance work should be included only when specified.",
+    ],
+    faqs: [
+      {
+        q: "What is included in a turnkey interior quote?",
+        a: "The quote should identify the agreed design, materials and execution work packages, along with specifications, inclusions and exclusions. Ask for any civil, plumbing, electrical or appliance work to be confirmed explicitly.",
+      },
+      {
+        q: "Can you take turnkey interior enquiries outside Lucknow?",
+        a: "Yes. Project enquiries are accepted from other cities across India; site arrangements and the project scope are agreed for each enquiry.",
+      },
+    ],
+  },
 };

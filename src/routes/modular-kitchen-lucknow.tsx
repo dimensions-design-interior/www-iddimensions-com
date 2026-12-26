@@ -108,7 +108,7 @@ const steps = [
 const faqs = [
   {
     q: "How much does a modular kitchen cost in Lucknow?",
-    a: "Cost depends on the size of the kitchen, the core material, the shutter finish and the hardware brand. A compact L-shaped kitchen in laminate costs considerably less than a larger island kitchen in acrylic or PU. We share a line-item quote after site measurement so you can see exactly what each element costs.",
+    a: "There is no single project price: the estimate depends on kitchen dimensions, core and shutter materials, countertop, hardware and the agreed installation scope. After site measurement, we provide a line-item quote so you can review the selected elements.",
   },
   {
     q: "How long does installation take?",

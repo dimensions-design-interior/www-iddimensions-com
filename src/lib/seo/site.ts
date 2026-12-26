@@ -23,8 +23,6 @@ export const STUDIO_POSTAL_ADDRESS = {
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
-export const CONSULTATION_URL = `${SITE_URL}/contact`;
-
 export const GOOGLE_PLACE_ID = "ChIJfdLZH3blmzkRF9YmT7a3E14";
 
 export const STUDIO_COORDINATES = "26.784701,80.9909038";
@@ -64,7 +62,6 @@ type HeadMeta = {
 export type SeoTemplateInput = {
   title: string;
   description: string;
-  keywords?: string;
   path: string;
   image?: string;
   imageAlt?: string;
@@ -75,7 +72,6 @@ export type SeoTemplateInput = {
 export function buildSeo({
   title,
   description,
-  keywords,
   path,
   image,
   imageAlt,
@@ -103,10 +99,6 @@ export function buildSeo({
     { title: fullTitle },
 
     { name: "description", content: desc },
-
-    ...(keywords
-      ? [{ name: "keywords", content: keywords }]
-      : []),
 
     { property: "og:title", content: fullTitle },
     { property: "og:description", content: desc },
@@ -178,9 +170,7 @@ export function websiteSchema() {
   };
 }
 
-export function homeAndConstructionBusinessSchema(
-  offers?: { name: string; areaServed?: string }[],
-) {
+export function homeAndConstructionBusinessSchema() {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
 
@@ -252,52 +242,7 @@ export function homeAndConstructionBusinessSchema(
       "Modular Kitchens in Lucknow",
       "Commercial and Office Fit-outs in Lucknow",
     ],
-
-    makesOffer: [
-      "Interior Design",
-      "Turnkey Interior Projects",
-      "Residential Interiors",
-      "Luxury Villa Interiors",
-      "Modular Kitchens",
-      "Commercial Interiors",
-      "Retail and Showroom Interiors",
-      "Hospitality Interiors",
-    ].map((name) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name,
-      },
-    })),
-
-    potentialAction: {
-      "@type": "ReserveAction",
-      name: "Book an interior design consultation",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: CONSULTATION_URL,
-        actionPlatform: [
-          "https://schema.org/DesktopWebPlatform",
-          "https://schema.org/MobileWebPlatform",
-        ],
-      },
-    },
   };
-
-  if (offers?.length) {
-    schema["hasOfferCatalog"] = {
-      "@type": "OfferCatalog",
-      name: "Turnkey Design and Build Services",
-      itemListElement: offers.map((offer) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: offer.name,
-          areaServed: offer.areaServed ?? "Lucknow",
-        },
-      })),
-    };
-  }
 
   return schema;
 }

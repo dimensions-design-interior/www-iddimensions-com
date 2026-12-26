@@ -23,9 +23,9 @@ import { WhatsAppLink } from "@/components/site/WhatsAppButton";
 export const Route = createFileRoute("/")({
   head: () =>
     buildSeo({
-      title: "Dimensions Designs & Interior | Turnkey Interiors Lucknow",
-      description: "Turnkey interior design & execution in Lucknow. Premium modular kitchens, luxury villas, living spaces & commercial designs by Dimensions Designs & Interior.",
-      keywords: "interior designer lucknow, modular kitchen lucknow, turnkey interior lucknow",
+      title: "Interior Design & Turnkey Interiors in Lucknow",
+      description:
+        "Interior design and turnkey execution in Lucknow for homes, villas, modular kitchens and commercial spaces. Discuss your layout, materials, project scope and estimate with our team.",
       path: "/",
       jsonLd: [homeAndConstructionBusinessSchema(), websiteSchema()],
     }),

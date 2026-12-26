@@ -95,12 +95,6 @@ export const Route = createRootRouteWithContext<{
         name: "google-site-verification",
         content: "vGdkkN-QS9Mi8enxF5_9HQdauQMzPXWGAPfsnYFM94k",
       },
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Dimensions Designs Interior" },
-      { property: "og:locale", content: "en_IN" },
-      { property: "og:image", content: "https://www.iddimensions.com/og-image.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://www.iddimensions.com/og-image.jpg" },
     ],
     links: [
       {

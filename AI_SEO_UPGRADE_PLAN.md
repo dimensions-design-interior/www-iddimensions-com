@@ -39,3 +39,12 @@ Deliverables
 - Validation results.
 - Manual configuration requirements.
 - No production deployment or merge.
+
+Implementation notes
+
+- Shared page metadata continues to provide canonical URLs, titles, descriptions, Open Graph and Twitter tags. Redundant root-level social tags and the obsolete meta-keywords list were removed.
+- Business JSON-LD no longer advertises generic Offers or an unverified reservation action. No review, rating or price claims are emitted as structured data.
+- The kitchen cost FAQ now explains the factors used for a project-specific quote without unsupported price comparisons. Turnkey guidance clarifies inclusions and exclusions.
+- `public/llms.txt` uses the site identity, address, services and routes already present in this repository.
+- Keep the existing consultation form and WhatsApp follow-up as the no-new-service enquiry and scheduling flow. No calendar provider or credentialed integration was added; the studio can assess a no-cost appointment scheduler later if self-service time slots are needed.
+- Local build, type-check, focused SEO tests and llms.txt route checks are the validation scope. Do not deploy or merge this branch.

@@ -3,18 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
-import {
-  portfolioCategories,
-  portfolioPhotos,
-  type PortfolioCategory,
-} from "@/lib/portfolio";
+import { portfolioCategories, portfolioPhotos, type PortfolioCategory } from "@/lib/portfolio";
 
 export function PortfolioGallery() {
   const [active, setActive] = useState<PortfolioCategory>("All");
@@ -22,9 +13,7 @@ export function PortfolioGallery() {
 
   const visible = useMemo(
     () =>
-      active === "All"
-        ? portfolioPhotos
-        : portfolioPhotos.filter((p) => p.category === active),
+      active === "All" ? portfolioPhotos : portfolioPhotos.filter((p) => p.category === active),
     [active],
   );
 
@@ -70,7 +59,7 @@ export function PortfolioGallery() {
 
       <div className="mt-8 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((p) => (
-          <figure key={p.id} className="group bg-background">
+          <figure key={p.id} className="group min-w-0 bg-background">
             <button
               type="button"
               onClick={() => setSelectedId(p.id)}
@@ -142,12 +131,18 @@ export function PortfolioGallery() {
                 ) : null}
               </div>
               <div className="flex flex-col justify-end border-t border-ink-foreground/15 p-8 lg:border-t-0 lg:border-l">
-                <p className="text-[0.62rem] tracking-[0.24em] text-brass uppercase">{selected.category}</p>
+                <p className="text-[0.62rem] tracking-[0.24em] text-brass uppercase">
+                  {selected.category}
+                </p>
                 <p className="font-display mt-4 text-3xl leading-tight">{selected.title}</p>
-                <p className="mt-5 text-sm leading-relaxed text-ink-foreground/70">{selected.scope}</p>
+                <p className="mt-5 text-sm leading-relaxed text-ink-foreground/70">
+                  {selected.scope}
+                </p>
                 <div className="mt-10 flex items-center justify-between border-t border-ink-foreground/15 pt-5 text-[0.62rem] tracking-[0.18em] text-ink-foreground/60 uppercase">
                   <span>{selected.location}</span>
-                  <span>{selectedIndex + 1} / {visible.length}</span>
+                  <span>
+                    {selectedIndex + 1} / {visible.length}
+                  </span>
                 </div>
               </div>
             </div>

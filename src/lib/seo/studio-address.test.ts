@@ -24,3 +24,10 @@ test("business email uses the confirmed enquiry inbox", () => {
   assert.equal(BUSINESS_EMAIL, "info@iddimensions.com");
   assert.equal(homeAndConstructionBusinessSchema()["email"], "info@iddimensions.com");
 });
+
+test("business structured data does not claim offers or an unsupported booking action", () => {
+  const schema = homeAndConstructionBusinessSchema();
+  assert.equal("makesOffer" in schema, false);
+  assert.equal("hasOfferCatalog" in schema, false);
+  assert.equal("potentialAction" in schema, false);
+});

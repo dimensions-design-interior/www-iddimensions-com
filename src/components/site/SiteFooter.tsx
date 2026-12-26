@@ -1,6 +1,9 @@
 import { Instagram, Mail, MapPin, MessageCircle, Phone, Globe } from "lucide-react";
 
-import { GoogleReviewLink, GoogleVerifiedBusinessBadge } from "@/components/site/GoogleBusinessProfile";
+import {
+  GoogleReviewLink,
+  GoogleVerifiedBusinessBadge,
+} from "@/components/site/GoogleBusinessProfile";
 import { STUDIO_ADDRESS, BUSINESS_PHONE, BUSINESS_TELEPHONE } from "@/lib/seo/site";
 
 export function SiteFooter() {
@@ -74,10 +77,7 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a
-                  href="/"
-                  className="flex items-center gap-3 transition-colors hover:text-brass"
-                >
+                <a href="/" className="flex items-center gap-3 transition-colors hover:text-brass">
                   <Globe aria-hidden="true" className="size-4 shrink-0 text-brass" />
                   iddimensions.com
                 </a>

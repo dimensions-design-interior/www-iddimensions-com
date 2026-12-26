@@ -242,7 +242,6 @@ export function homeAndConstructionBusinessSchema() {
       "Modular Kitchens in Lucknow",
       "Commercial and Office Fit-outs in Lucknow",
     ],
-
   };
 
   return schema;

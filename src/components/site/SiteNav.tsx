@@ -32,7 +32,7 @@ export function SiteNav() {
           </div>
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex">
+        <nav className="hidden items-center gap-9 lg:flex">
           {links.map((l) => (
             <a
               key={l.label}
@@ -51,32 +51,35 @@ export function SiteNav() {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle navigation"
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          aria-expanded={open}
+          aria-controls="home-mobile-navigation"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
         >
           <span className="block h-px w-6 bg-brass-soft" />
           <span className="block h-px w-6 bg-brass-soft" />
         </button>
       </div>
 
-      {open && (
-        <div className="border-t border-brass/20 bg-ink px-6 py-6 md:hidden">
-          <nav className="flex flex-col gap-5">
-            {links.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="text-[0.7rem] font-semibold tracking-[0.26em] text-ink-foreground uppercase"
-              >
-                {l.label}
-              </a>
-            ))}
-            <a href="tel:9670001155" className="text-[0.7rem] tracking-[0.26em] text-brass uppercase">
-              Call 9670001155
+      <div
+        id="home-mobile-navigation"
+        className={`${open ? "block" : "hidden"} border-t border-brass/20 bg-ink px-6 py-6 lg:hidden`}
+      >
+        <nav className="flex flex-col gap-5">
+          {links.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="text-[0.7rem] font-semibold tracking-[0.26em] text-ink-foreground uppercase"
+            >
+              {l.label}
             </a>
-          </nav>
-        </div>
-      )}
+          ))}
+          <a href="tel:9670001155" className="text-[0.7rem] tracking-[0.26em] text-brass uppercase">
+            Call 9670001155
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }

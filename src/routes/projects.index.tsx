@@ -2,7 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PageShell } from "@/components/site/PageShell";
 import { projects } from "@/lib/seo/catalog";
-import { absoluteUrl, breadcrumbSchema, buildSeo, homeAndConstructionBusinessSchema } from "@/lib/seo/site";
+import {
+  absoluteUrl,
+  breadcrumbSchema,
+  buildSeo,
+  homeAndConstructionBusinessSchema,
+} from "@/lib/seo/site";
 
 export const Route = createFileRoute("/projects/")({
   head: () =>
@@ -44,7 +49,7 @@ function ProjectsIndex() {
     >
       <div className="mt-14 grid gap-8 md:grid-cols-2">
         {projects.map((p) => (
-          <article key={p.slug}>
+          <article key={p.slug} className="min-w-0">
             <img
               src={p.image}
               alt={`Illustrative ${p.category.toLowerCase()} concept: ${p.name}`}

@@ -72,7 +72,12 @@ function ServiceDetail() {
         </div>
         <div>
           <h2 className="text-xl tracking-[0.1em] uppercase">Start Your Project</h2>
-          <p className="mt-6 text-sm text-muted-foreground">Our Lucknow studio accepts projects in cities across India. Share your city, property type, approximate area, budget and timeline. Our team will discuss the materials, execution scope and site arrangements before providing a project-specific quote.</p>
+          <p className="mt-6 text-sm text-muted-foreground">
+            Our Lucknow studio accepts projects in cities across India. Share your
+            city, property type, approximate area, budget and timeline. Our team
+            will discuss the materials, execution scope and site arrangements
+            before providing a project-specific quote.
+          </p>
           {service.slug === "modular-kitchens" && (
             <p className="mt-4 text-sm text-muted-foreground">
               See kitchen layouts, finish options and what informs a project quote on our{" "}
